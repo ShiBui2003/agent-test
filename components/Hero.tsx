@@ -13,7 +13,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-36">
         <div className="mx-auto max-w-3xl text-center">
           <p className="inline-flex items-center rounded-full border border-accent-soft-border bg-accent-soft px-3.5 py-1 text-xs font-semibold tracking-wide text-accent-text uppercase">
-            Digital Product Studio
+            Product Engineering Studio
           </p>
 
           <h1
