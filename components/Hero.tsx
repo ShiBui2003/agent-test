@@ -20,7 +20,7 @@ export default function Hero() {
             id="hero-heading"
             className="mt-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
           >
-            Calm software built for teams that move with purpose
+            Calm software built for teams that ship with confidence
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
