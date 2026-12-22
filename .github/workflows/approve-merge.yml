@@ -1,18 +1,45 @@
 name: Merge Approved PR
 
 on:
+  issues:
+    types: [opened]
   issue_comment:
     types: [created]
 
 jobs:
   merge:
-    if: github.event.issue.pull_request && contains(github.event.comment.body, '/approve-merge') && github.event.comment.user.login == 'ShiBui2003'
     runs-on: ubuntu-latest
+    if: >-
+      (github.event_name == 'issues' &&
+       github.event.issue.user.login == 'ShiBui2003' &&
+       startsWith(github.event.issue.title, '[Approve Merge] #'))
+      ||
+      (github.event_name == 'issue_comment' &&
+       github.event.issue.pull_request &&
+       github.event.comment.user.login == 'ShiBui2003' &&
+       github.event.comment.body == '/approve-merge')
     steps:
       - name: Mark ready and squash merge
         env:
           GH_TOKEN: ${{ secrets.COPILOT_PAT }}
-          PR_NUMBER: ${{ github.event.issue.number }}
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
-          gh pr ready "$PR_NUMBER" --repo "${{ github.repository }}" || true
-          gh pr merge "$PR_NUMBER" --repo "${{ github.repository }}" --squash --delete-branch
+          if [ "$EVENT_NAME" = "issues" ]; then
+            PR_NUM=$(echo "$ISSUE_TITLE" | sed -E -n 's/^\[Approve Merge\] #([0-9]+).*/\1/p')
+          else
+            PR_NUM="$ISSUE_NUMBER"
+          fi
+
+          if [ -z "$PR_NUM" ]; then
+            echo "Could not parse PR number from: $ISSUE_TITLE"
+            exit 1
+          fi
+
+          gh pr ready "$PR_NUM" --repo "${{ github.repository }}" || true
+          gh pr merge "$PR_NUM" --repo "${{ github.repository }}" --squash --delete-branch
+
+          if [ "$EVENT_NAME" = "issues" ]; then
+            gh issue close "$ISSUE_NUMBER" --repo "${{ github.repository }}" --comment "Approved and merged PR #$PR_NUM."
+          fi
