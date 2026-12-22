@@ -1,0 +1,21 @@
+name: Merge Approved PR
+
+on:
+  issue_comment:
+    types: [created]
+
+jobs:
+  merge:
+    if: >
+      github.event.issue.pull_request &&
+      trim(github.event.comment.body) == '/approve-merge' &&
+      github.event.comment.user.login == 'ShiBui2003'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mark ready and squash merge
+        env:
+          GH_TOKEN: ${{ secrets.COPILOT_PAT }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh pr ready "$PR_NUMBER" --repo "${{ github.repository }}" || true
+          gh pr merge "$PR_NUMBER" --repo "${{ github.repository }}" --squash --delete-branch
