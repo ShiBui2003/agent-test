@@ -6,10 +6,7 @@ on:
 
 jobs:
   merge:
-    if: >
-      github.event.issue.pull_request &&
-      trim(github.event.comment.body) == '/approve-merge' &&
-      github.event.comment.user.login == 'ShiBui2003'
+    if: github.event.issue.pull_request && contains(github.event.comment.body, '/approve-merge') && github.event.comment.user.login == 'ShiBui2003'
     runs-on: ubuntu-latest
     steps:
       - name: Mark ready and squash merge
