@@ -36,6 +36,9 @@ export default function Hero() {
               Talk to us
             </a>
           </div>
+          <p className="mt-3 text-sm text-muted">
+            Reply within 24 hours · No retainer lock-in.
+          </p>
         </div>
       </div>
     </section>
