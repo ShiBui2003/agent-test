@@ -44,6 +44,9 @@ export default function Footer() {
       <div className="border-t border-surface-border">
         <div className="mx-auto max-w-6xl px-4 py-5 text-sm text-muted sm:px-6 lg:px-8">
           <p>© 2026 Northwind Studio. All rights reserved.</p>
+          <p className="mt-1 text-xs text-muted">
+            Built and updated via Teams and GitHub Copilot.
+          </p>
         </div>
       </div>
     </footer>
