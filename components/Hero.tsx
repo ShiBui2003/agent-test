@@ -20,7 +20,7 @@ export default function Hero() {
             id="hero-heading"
             className="mt-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
           >
-            Calm software built for teams that ship with confidence
+            Ship website updates straight from Microsoft Teams
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
@@ -31,9 +31,9 @@ export default function Hero() {
           <div className="mt-10 flex justify-center">
             <a
               href="#contact"
-              className="inline-flex items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:text-base"
+              className="inline-flex items-center justify-center rounded-lg bg-orange-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-sm transition-colors hover:bg-orange-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 sm:text-base"
             >
-              Talk to us
+              Book a free demo
             </a>
           </div>
         </div>
